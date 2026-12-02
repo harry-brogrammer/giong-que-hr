@@ -1,10 +1,16 @@
 # Giọng Quê HR
 
+> ## ( RA MẮT ) Thêm tiếng mèn mén, giá không đổi
+>
+> Giọng thứ hai đã có trong bản miễn phí. Không dùng model, không thêm chi phí, không cần tải thêm 28 MB.
+
 Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại email cho nghỉ việc theo giọng quê của nhân viên, kèm voice note đọc sẵn.
 
-![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
+![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![giọng hỗ trợ](https://img.shields.io/badge/gi%E1%BB%8Dng%20h%E1%BB%97%20tr%E1%BB%A3-Trung%20%2B%20m%C3%A8n%20m%C3%A9n-brightgreen) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
 
 **Môi trường production:** https://taolaolab.com/giong-que-hr/ (hoạt động 24/7, cao điểm 17:00 thứ Sáu)
+
+**Bản chạy thử giọng mèn mén:** https://cuhosuaxemay.github.io/giong-que-hr/ (GitHub Pages, deploy từ nhánh `them-giong-men-men`)
 
 ## Tổng quan
 
@@ -12,11 +18,14 @@ Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng gi�
 
 Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email như bình thường; hệ thống viết lại từng dòng sang giọng quê của nhân viên, đính kèm voice note, và lên lịch gửi vào 17:00 thứ Sáu.
 
+Hiện có hai giọng: **miền Trung** (dùng model 21 triệu tham số) và **mèn mén** (bảy quy tắc biến âm, không cần model). Cả hai chọn được trong ô "Gửi tới".
+
 | Phổ thông | Giọng Quê HR |
 |---|---|
 | Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi. | Em không làm **chi** sai cả, chỉ là công ty đã có AI làm việc **ni** rồi. |
 | Không có gì đâu, em đừng lo. | **Nỏ** có **chi** **mô**, em đừng lo. |
 | Thân,<br>Phòng Nhân sự | **Xía,**<br>Phòng Nhân sự |
+| Công ty rất tiếc phải thông báo với em một tin không vui. | **Con ty rết tiế phái thon báo với en mọt ti khon vui.** (giọng mèn mén) |
 
 **Sứ mệnh:** không nhân viên nào phải nghe tin xấu bằng một giọng xa lạ.
 
@@ -30,7 +39,10 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Mức thông cảm dự kiến | 84%¹ |
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
-| Lỗi đã biết | 6 |
+| Giọng được hỗ trợ | 2 (miền Trung, mèn mén) |
+| Mức thông cảm của giọng mèn mén | 97%¹ (chạm trần) |
+| Chi phí thêm cho giọng mèn mén | 0 đồng, không cần model |
+| Lỗi đã biết | 7 |
 | Lỗi đã sửa | 1² |
 
 ¹ Do phòng Nhân sự tự chấm. Chưa có khảo sát nào.
@@ -41,8 +53,10 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Thành phần | Công nghệ | Ghi chú |
 |---|---|---|
 | Chuyển giọng | Model seq2seq 21 triệu tham số, ONNX int8 | Chạy ngay trên trình duyệt. Nội dung email không rời khỏi máy phòng Nhân sự |
+| Giọng mèn mén | Bảy quy tắc biểu thức chính quy | Không dùng model, chạy trên từng từ (xem ADR-004) |
 | Runtime | ONNX Runtime Web (WASM) | |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
+| Voice note mèn mén | Giọng Nam Minh (edge-tts) | Đọc sẵn 60 câu, render offline, không cần backend |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -73,6 +87,14 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 
 **Hệ quả.** Chi phí hạ tầng: 0 đồng. Chi phí điện: do người dùng chịu.
 
+### ADR-004: Giọng mèn mén chạy bằng quy tắc, không bằng model
+
+**Bối cảnh.** Giọng miền Trung cần model vì phải học từ 7.197 câu. Giọng mèn mén thì không: nó là biến âm cơ học, ai nghe vài lần là làm được bằng tay.
+
+**Quyết định.** Không huấn luyện model cho giọng mèn mén. Viết bảy quy tắc bằng biểu thức chính quy, chạy trên từng từ ngay trong trình duyệt.
+
+**Hệ quả.** Chi phí huấn luyện: 0 đồng. Không phải tải 28 MB model để dùng. Mức thông cảm đạt trần 97% vì giọng mèn mén đổi gần như mọi chữ, so với 84% của miền Trung. Voice note render sẵn bằng giọng Nam Minh, giống cách Quang Sơn đọc email miền Trung.
+
 ## Lỗi đã biết
 
 | # | Mô tả | Trạng thái |
@@ -83,6 +105,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | 004 | "Sếp ơi, em xin nghỉ" thành "Mưa ơi, em xin nghỉ" | Đang theo dõi |
 | 005 | "Phòng Kế toán" thành "Phòngế toán." | Không sửa. Phòng Kế toán đã đổi tên thành Phòng Tài chính |
 | 006 | "Từ thứ Hai tuần sau" thành "Mai mốt Hai tuần sau" | Đang theo dõi. AI cũng không biết khi nào là thứ Hai |
+| 007 | Giọng mèn mén biến "Nguyễn" thành "Nguyễ" | Không sửa. Cả họ đã đồng ý |
 
 ## Chạy trên máy
 

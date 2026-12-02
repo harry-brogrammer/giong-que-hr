@@ -120,6 +120,16 @@ sup { font-size: 0.7em; }
 .badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 5px 14px 5px 5px; font: 500 0.85rem/1.3 var(--font-ui); color: var(--ink-2); text-decoration: none; box-shadow: var(--shadow-sm); max-width: 100%; }
 .badge b { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font: 700 0.72rem/1.4 var(--font-ui); letter-spacing: 0.02em; flex: none; }
 .badge:hover { border-color: var(--ink-2); }
+/* Nhãn quảng cáo kiểu bao bì siêu thị */
+.promo { display: inline-flex; align-items: center; gap: 14px; margin: 22px 0 8px; padding: 15px 28px 15px 16px;
+  background: var(--accent); color: var(--accent-ink); border-radius: 16px; text-decoration: none;
+  font: 800 clamp(1.1rem, 3.2vw, 1.45rem)/1.3 var(--font-ui); box-shadow: 0 16px 36px -14px rgba(179, 48, 28, 0.6);
+  transform: rotate(-1.2deg); }
+.promo:hover { background: var(--accent-hover); transform: rotate(-1.2deg) translateY(-1px); }
+.promo-tag { flex: none; background: var(--accent-ink); color: var(--accent); border-radius: 999px;
+  padding: 5px 13px; font: 800 0.76rem/1.4 var(--font-ui); letter-spacing: 0.05em; text-transform: uppercase; }
+.promo b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 560px) { .promo { transform: none; font-size: 1rem; padding: 12px 18px 12px 14px; } }
 .hero h1 { font: 800 clamp(2.5rem, 7.2vw, 4.6rem)/1.02 var(--font-ui); letter-spacing: -0.045em; margin: 26px auto 22px; max-width: 14ch; text-wrap: balance; }
 .hl { background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%); padding: 0 0.06em; color: var(--accent); }
 .lede { color: var(--muted); max-width: 60ch; margin: 0 auto; font-size: 1.14rem; line-height: 1.6; text-wrap: pretty; }
@@ -387,14 +397,18 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     <div class="container">
       <a class="badge" href="#demo"><b>Mới</b><span>Voice note giọng Quang Sơn</span></a>
       <h1>Tin xấu, nói bằng <span class="hl">giọng quê nhà.</span></h1>
-      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
+      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung hoặc mèn mén trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
+      <a class="promo" href="#demo">
+        <span class="promo-tag">Ra mắt</span>
+        <span>Thêm <b>tiếng mèn mén</b>, giá không đổi</span>
+      </a>
       <div class="cta-row">
         <a class="btn" href="#demo">Soạn email tin xấu
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn sec" href="#bang-gia">Xem bảng giá</a>
       </div>
       <ul class="facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung, Mèn mén</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Miền Bắc, Miền Nam: <b>gói Enterprise</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Học từ <b>7.197</b> câu miền Trung</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chạy trên máy bạn, <b>không gửi email thật</b></span></li>
@@ -421,6 +435,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
               <label for="to">Gửi tới</label>
               <select id="to">
                 <option>Nhân viên quê miền Trung</option>
+                <option>Nhân viên quê mèn mén</option>
                 <option disabled>Nhân viên quê miền Bắc (gói Enterprise)</option>
                 <option disabled>Nhân viên quê miền Nam (gói Enterprise)</option>
               </select>
@@ -440,11 +455,11 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           </div>
 
           <div class="pane preview" aria-live="polite">
-            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span>Giọng miền Trung</span></div>
+            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span id="paneLabel">Giọng miền Trung</span></div>
             <div class="mail">
               <div class="head">
                 <span>Từ: <b>Phòng Nhân sự</b> &lt;nhansu@congty.example&gt;</span>
-                <span>Tới: <b>Nhân viên quê miền Trung</b></span>
+                <span>Tới: <b id="mailTo">Nhân viên quê miền Trung</b></span>
                 <div class="subj" id="pSubj"></div>
               </div>
               <div class="body" id="pBody"></div>
@@ -540,7 +555,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     <div class="container">
       <div class="sec-head">
         <span class="eyebrow">Đào tạo</span>
-        <h2>Chứng chỉ HR miền Trung</h2>
+        <h2 id="certTitle">Chứng chỉ HR miền Trung</h2>
         <p>Trước khi gửi, HR cần hiểu được phản hồi của nhân viên. Nghe hoặc đọc câu trả lời, chọn nghĩa đúng.</p>
       </div>
       <div class="quiz-wrap">
@@ -830,7 +845,48 @@ const TEMPLATES = {
     ["Trân trọng,", "Hột trọng,"],
     ["Ban Giám đốc", "Ban Giám đốc."]],
 };
-const CACHE = new Map(Object.values(TEMPLATES).flat());
+// Giọng mèn mén: biến âm thuần quy tắc, không cần model.
+const MM_CIRC = "̂", MM_HOOK = "̉", MM_ACUTE = "́", MM_MARK = /\p{M}/u;
+const MM_FINALS = ["ch", "ng", "nh", "c", "m", "n", "p", "t"];
+
+// Một nguyên âm có thể mang nhiều dấu, thứ tự tuỳ chuẩn hoá
+// (ô = o + dấu nặng + dấu mũ), nên xét cả cụm dấu thay vì cặp ký tự liền nhau.
+function mmVowels(head) {
+  let out = "";
+  for (let i = 0; i < head.length; i++) {
+    let base = head[i], marks = "";
+    while (i + 1 < head.length && MM_MARK.test(head[i + 1])) marks += head[++i];
+    const low = base.toLowerCase();
+    if (low === "a" && marks.includes(MM_CIRC)) base = base === "A" ? "E" : "e";
+    else if (low === "o" && marks.includes(MM_CIRC)) marks = marks.replace(MM_CIRC, "");
+    marks = marks.split(MM_HOOK).join(MM_ACUTE);
+    out += base + marks;
+  }
+  return out;
+}
+
+function mmWord(word) {
+  const nfc = word.normalize("NFC");
+  if (nfc === "ừ" || nfc === "Ừ") return nfc + "n";
+  let d = word.normalize("NFD");
+  let fin = "";
+  for (const f of MM_FINALS) if (d.endsWith(f)) { fin = f; d = d.slice(0, -f.length); break; }
+  const base = d.replace(/\p{M}/gu, "").toLowerCase();
+  let tail = "";
+  if (fin === "m" || fin === "ng" || fin === "nh") tail = "n";
+  else if (fin === "c" || fin === "ch") tail = /[oô]/.test(base) ? "t" : "";
+  else if (fin === "t" || fin === "p") tail = "t";
+  return (mmVowels(d) + tail).normalize("NFC");
+}
+const menMen = (text) => text.replace(/[\p{L}]+/gu, mmWord);
+
+const REGIONS = {
+  "Nhân viên quê miền Trung": { kind: "model", prefix: "miền trung: ", label: "Giọng miền Trung", who: "Nhân viên quê miền Trung" },
+  "Nhân viên quê mèn mén": { kind: "rule", label: "Giọng mèn mén", who: "Nhân viên quê mèn mén" },
+};
+let region = REGIONS["Nhân viên quê miền Trung"];
+const ckey = (s) => (region.kind === "rule" ? "mm:" : region.prefix) + s;
+const CACHE = new Map(Object.values(TEMPLATES).flat().map(([vi, mt]) => ["miền trung: " + vi, mt]));
 
 // Nghĩa của chữ địa phương (theo bảng phép thay của baseline từ điển, outputs/baselines/lexicon_top.md)
 const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / nào", "hè": "nhỉ", "chơ": "chứ", "răng": "sao", tui: "tôi",
@@ -859,7 +915,8 @@ function refreshPlay() {
   const ok = lines.length > 0 && lines.every((l) => AUDIO[l]);
   $("play").disabled = !ok;
   $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? "Quang Sơn đọc · bấm để nghe" : "Chỉ có ở email mẫu";
+  $("playSub").textContent = ok ? `${region.kind === "rule" ? "Nam Minh" : "Quang Sơn"} đọc · bấm để nghe`
+    : region.kind === "rule" ? "Giọng mèn mén chưa thu âm" : "Chỉ có ở email mẫu";
 }
 $("play").addEventListener("click", () => playLines(lines));
 
@@ -908,17 +965,16 @@ const tidy = (src, out) => {
 };
 async function convert(src) {
   if (!src.trim()) return "";
-  if (CACHE.has(src)) return CACHE.get(src);
-  if (!dec) return null;
-  const out = tidy(src, await translate(`miền trung: ${src}`));
-  CACHE.set(src, out);
+  if (CACHE.has(ckey(src))) return CACHE.get(ckey(src));
+  const out = region.kind === "rule" ? menMen(src) : (dec ? tidy(src, await translate(region.prefix + src)) : null);
+  if (out !== null) CACHE.set(ckey(src), out);
   return out;
 }
 async function localize() {
   if (busy) return;
   const subj = $("subj").value.trim(), body = $("body").value.split("\n").map((l) => l.trim());
-  const need = [subj, ...body].filter((l) => l && !CACHE.has(l));
-  if (need.length && !dec) { $("stText").textContent = "Model chưa tải xong, đợi một chút rồi bấm lại."; return; }
+  const need = [subj, ...body].filter((l) => l && !CACHE.has(ckey(l)));
+  if (need.length && !dec && region.kind === "model") { $("stText").textContent = "Model chưa tải xong, đợi một chút rồi bấm lại."; return; }
   busy = true; $("go").disabled = true;
   if (need.length) $("pBody").style.opacity = 0.5;
   try {
@@ -948,6 +1004,15 @@ async function localize() {
   refreshPlay();
 }
 $("go").addEventListener("click", localize);
+$("to").addEventListener("change", (e) => {
+  region = REGIONS[e.target.value];
+  $("paneLabel").textContent = region.label;
+  $("mailTo").textContent = region.who;
+  $("certTitle").textContent = `Chứng chỉ HR ${region.kind === "rule" ? "mèn mén" : "miền Trung"}`;
+  quotesRender();
+  qi = 0; score = 0; quizRender();
+  localize();
+});
 
 // Khách hàng nói gì (câu miền Trung là đầu ra của model; câu không có nghĩa đi kèm là tiếng phổ thông)
 const QUOTES = [
@@ -959,10 +1024,13 @@ const QUOTES = [
     "Giám đốc Tài chính", "Tối Ưu Group, đã dùng gói Enterprise cho cả ba miền"],
 ];
 const initials = (s) => s.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-$("quotes").innerHTML = QUOTES.map(([say, tr, who, org]) =>
-  `<figure class="card quote"><div style="display:grid;gap:12px"><span class="stars" aria-label="5 trên 5 sao">★★★★★</span>
-   <p class="say">“${esc(say)}”</p>${tr ? `<p class="tr">Nghĩa: ${esc(tr)}</p>` : ""}</div>
+function quotesRender() {
+  $("quotes").innerHTML = QUOTES.map(([say, tr, who, org]) =>
+    `<figure class="card quote"><div style="display:grid;gap:12px"><span class="stars" aria-label="5 trên 5 sao">★★★★★</span>
+   <p class="say">“${esc(region.kind === "rule" && tr ? menMen(tr) : say)}”</p>${tr ? `<p class="tr">Nghĩa: ${esc(tr)}</p>` : ""}</div>
    <figcaption class="who"><span class="av" aria-hidden="true">${esc(initials(who))}</span><span><b>${esc(who)}</b>${esc(org)}</span></figcaption></figure>`).join("");
+}
+quotesRender();
 
 // Chứng chỉ HR: phản hồi của nhân viên (đầu ra của model), chọn nghĩa đúng
 const QUIZ = [
@@ -973,26 +1041,48 @@ const QUIZ = [
   ["Không có chi mô, tui về quê mần rọng.", ["Không sao, tôi về quê làm rạp đám cưới.", "Không có gì đâu, tôi về quê làm ruộng.", "Không có chi phí về quê à?"], 1],
   ["Túi ni ăn chi đây?", ["Túi này đựng gì đây?", "Tuổi này ăn gì cho khoẻ?", "Tối nay ăn gì đây?"], 2],
 ];
+// Giọng mèn mén không có model sinh câu, nên bài thi dùng câu đã biến âm sẵn.
+const QUIZ_MM = [
+  ["En khon làn gì sai cá, chí là con ty đã có AI làn việ này ròi.",
+    ["Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi.", "Em làm sai nên công ty phải dùng AI thay.", "Từ nay AI sẽ làm việc này thay em."], 0],
+  ["Thán này con ty chưa có tiề trá lươn, en thon cán.",
+    ["Tháng này công ty chưa có tiền trả lương, em thông cảm.", "Tháng này công ty tăng lương cho em.", "Em phải tạm ứng tiền cho công ty."], 0],
+  ["Từ thứ Hai tuề sau en khon cề lê vă phòn nữa.",
+    ["Em được làm ở nhà từ thứ Hai.", "Em nghỉ việc từ thứ Hai.", "Em chuyển sang phòng mới từ thứ Hai."], 1],
+  ["En cứ thu dọ đò đạ, khon ai vọi đêu.",
+    ["Em cứ thu dọn đồ đạc, không ai vội đâu.", "Em dọn đồ để chuyển sang phòng mới.", "Công ty cần em dọn kho gấp."], 0],
+  ["Con ty rết tiế phái thon báo với en mọt ti khon vui.",
+    ["Công ty có tin vui cho em.", "Công ty rất tiếc phải thông báo với em một tin không vui.", "Công ty xin lỗi vì gửi nhầm email."], 1],
+  ["Ai khon đòn ý thì cứ nói thắn, con ty sẽ ghi nhệ ròi đế đó.",
+    ["Ai không đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó.", "Công ty sẽ xem xét và sửa đổi ý kiến của em.", "Ai không đồng ý sẽ bị ghi vào hồ sơ."], 0],
+];
 const RESULT = [
   [0, "Chưa đủ điều kiện.", "Vui lòng gửi email bằng tiếng Anh như các công ty khác."],
   [3, "Được phép gửi,", "nhưng phải cc trưởng phòng."],
   [6, "Bạn đủ điều kiện làm HR miền Trung.", "Phòng Nhân sự sẽ liên hệ bạn vào chiều thứ Sáu, lúc 5 giờ."],
 ];
+const RESULT_MM = [
+  [0, "Chưa đủ điều kiện.", "Vui lòng gửi email bằng tiếng Anh như các công ty khác."],
+  [3, "Được phép gửi,", "nhưng phải cc trưởng phòng."],
+  [6, "Bạn đủ điều kiện làm HR mèn mén.", "Phòng Nhân sự sẽ liên hệ bạn vào chiều thứ Sáu, lúc 5 giờ."],
+];
+const curQuiz = () => (region.kind === "rule" ? QUIZ_MM : QUIZ);
+const curResult = () => (region.kind === "rule" ? RESULT_MM : RESULT);
 let qi = 0, score = 0, answered = false;
 const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
-const prog = (n) => `<div class="qprog" aria-hidden="true"><i style="width:${(100 * n / QUIZ.length).toFixed(1)}%"></i></div>`;
+const prog = (n) => `<div class="qprog" aria-hidden="true"><i style="width:${(100 * n / curQuiz().length).toFixed(1)}%"></i></div>`;
 function quizRender() {
-  const box = $("quiz");
-  if (qi >= QUIZ.length) {
-    const [, head, tail] = RESULT.filter(([t]) => score >= t).pop();
-    box.innerHTML = `<div class="final">${prog(QUIZ.length)}<span class="eyebrow">Kết quả</span><b>${score}/${QUIZ.length}</b>
+  const box = $("quiz"), Q = curQuiz(), R = curResult();
+  if (qi >= Q.length) {
+    const [, head, tail] = R.filter(([t]) => score >= t).pop();
+    box.innerHTML = `<div class="final">${prog(Q.length)}<span class="eyebrow">Kết quả</span><b>${score}/${Q.length}</b>
       <p><strong>${esc(head)}</strong> ${esc(tail)}</p><div><button class="ghost" id="qAgain" type="button">Làm lại</button></div></div>`;
     $("qAgain").onclick = () => { qi = 0; score = 0; quizRender(); };
     return;
   }
-  const [line, opts, right] = QUIZ[qi];
+  const [line, opts, right] = Q[qi];
   answered = false;
-  box.innerHTML = `<div class="q">${prog(qi)}<div class="qhead"><span class="eyebrow">Câu ${qi + 1}/${QUIZ.length} · Nhân viên trả lời</span>
+  box.innerHTML = `<div class="q">${prog(qi)}<div class="qhead"><span class="eyebrow">Câu ${qi + 1}/${Q.length} · Nhân viên trả lời</span>
       ${AUDIO[line] ? `<button class="ghost" id="qPlay" type="button">${speakerIcon}<span>Nghe</span></button>` : ""}</div>
     <p class="speech">${esc(line)}</p>
     <div class="opts">${opts.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div>
@@ -1005,7 +1095,7 @@ function quizRender() {
     const k = +b.dataset.k;
     if (k === right) score++; else b.classList.add("wrong");
     box.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === right) x.classList.add("right"); });
-    $("qNext").innerHTML = `<button class="btn" type="button">${qi + 1 < QUIZ.length ? "Câu tiếp" : "Xem kết quả"}</button>`;
+    $("qNext").innerHTML = `<button class="btn" type="button">${qi + 1 < Q.length ? "Câu tiếp" : "Xem kết quả"}</button>`;
     $("qNext").firstChild.onclick = () => { qi++; quizRender(); };
   };
 }
