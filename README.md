@@ -37,8 +37,8 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
 | Tỉnh được hỗ trợ riêng | 1/63 tỉnh cũ, 0/34 tỉnh mới |
-| Câu Phú Yên dùng để huấn luyện | 0 (xem ADR-004) |
-| Câu "xứ Nẫu" dùng để chấm điểm | 290 |
+| Câu Phú Yên dùng để huấn luyện | 245, cùng Bình Định, dán nhãn miền Nam (xem ADR-004) |
+| Câu "xứ Nẫu" dùng để chấm điểm | 45, model chưa từng thấy |
 | Lỗi đã biết | 6 |
 | Lỗi đã sửa | 1² |
 
