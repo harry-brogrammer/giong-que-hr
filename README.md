@@ -12,11 +12,17 @@ Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng gi�
 
 Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email như bình thường; hệ thống viết lại từng dòng sang giọng quê của nhân viên, đính kèm voice note, và lên lịch gửi vào 17:00 thứ Sáu.
 
+Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên được thêm theo yêu cầu của khách hàng `_labien` trên Threads.
+
+¹ Từ 1/7/2025 Phú Yên thuộc tỉnh Đắk Lắk. Giọng không sáp nhập theo.
+
 | Phổ thông | Giọng Quê HR |
 |---|---|
 | Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi. | Em không làm **chi** sai cả, chỉ là công ty đã có AI làm việc **ni** rồi. |
 | Không có gì đâu, em đừng lo. | **Nỏ** có **chi** **mô**, em đừng lo. |
 | Thân,<br>Phòng Nhân sự | **Xía,**<br>Phòng Nhân sự |
+| Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi. | Em **hông** làm gì sai cả, chỉ là công ty đã có AI làm việc này **rầu**. (Phú Yên) |
+| Mọi người về quê ăn Tết vui vẻ, đừng nghĩ gì nhiều nhé. | Mọi **ngừ** **dìa** **quơ** ăn Tết vui vẻ, đừng nghĩ gì nhiều **nghen**. (Phú Yên) |
 
 **Sứ mệnh:** không nhân viên nào phải nghe tin xấu bằng một giọng xa lạ.
 
@@ -30,6 +36,9 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Mức thông cảm dự kiến | 84%¹ |
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
+| Tỉnh được hỗ trợ riêng | 1/63 tỉnh cũ, 0/34 tỉnh mới |
+| Câu Phú Yên dùng để huấn luyện | 0 (xem ADR-004) |
+| Câu "xứ Nẫu" dùng để chấm điểm | 290 |
 | Lỗi đã biết | 6 |
 | Lỗi đã sửa | 1² |
 
@@ -42,7 +51,9 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 |---|---|---|
 | Chuyển giọng | Model seq2seq 21 triệu tham số, ONNX int8 | Chạy ngay trên trình duyệt. Nội dung email không rời khỏi máy phòng Nhân sự |
 | Runtime | ONNX Runtime Web (WASM) | |
+| Giọng Phú Yên | Model miền Nam (cùng file) + `phuyen.js` | 23 phép thay từ và 1 quy tắc biến âm, mỗi quy tắc ghi nguồn |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
+| Voice note Phú Yên | Giọng Adam (VieNeu-TTS) | Adam là người miền Nam. Chưa có giọng Phú Yên nào nhận đọc |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -73,6 +84,22 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 
 **Hệ quả.** Chi phí hạ tầng: 0 đồng. Chi phí điện: do người dùng chịu.
 
+### ADR-004: Giọng Phú Yên chạy bằng model miền Nam
+
+**Bối cảnh.** Phú Yên nằm ở miền Trung. Trong dữ liệu huấn luyện, 290 câu của người Bình Định, Phú Yên ("xứ Nẫu") được dán nhãn miền Nam. Model miền Trung của chúng tôi học chủ yếu giọng Nghệ Tĩnh, Huế, Quảng: viết "răng", "rứa", "mô", là những chữ người Phú Yên không nói.
+
+**Quyết định.** Dùng model miền Nam, rồi chạy thêm `phuyen.js`: đổi "rồi" thành "rầu", "thôi" thành "thâu", "về" thành "dìa", "người ta" thành "nẫu". Không huấn luyện model mới.
+
+**Hệ quả.** Trên 45 câu "xứ Nẫu" model chưa từng thấy, độ giống câu thật (chrF++) là 81,6, so với 55,5 nếu gửi bằng giọng miền Trung. Theo địa lý, Phú Yên thuộc gói miễn phí. Theo dữ liệu, Phú Yên thuộc gói Enterprise. Phòng Nhân sự chọn địa lý.
+
+### ADR-005: Không viết "Tớt"
+
+**Bối cảnh.** Một bài báo khoa học về tiếng Phú Yên ghi nhận "ê" được đọc gần thành "ơ" và "ă" gần thành "e": "Tết" nghe như "Tớt", "năm" nghe như "nem". Bản đầu tiên viết đúng như vậy: "thưởng Tớt nem nay hông có đâu."
+
+**Quyết định.** Gỡ. Trong 290 câu bình luận thật, 0/25 người viết "Tớt", 0/11 người viết "nem". Người Phú Yên đọc như vậy, nhưng không viết như vậy.
+
+**Hệ quả.** Thưởng Tết vẫn viết là thưởng Tết. Thưởng vẫn không có.
+
 ## Lỗi đã biết
 
 | # | Mô tả | Trạng thái |
@@ -83,6 +110,11 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | 004 | "Sếp ơi, em xin nghỉ" thành "Mưa ơi, em xin nghỉ" | Đang theo dõi |
 | 005 | "Phòng Kế toán" thành "Phòngế toán." | Không sửa. Phòng Kế toán đã đổi tên thành Phòng Tài chính |
 | 006 | "Từ thứ Hai tuần sau" thành "Mai mốt Hai tuần sau" | Đang theo dõi. AI cũng không biết khi nào là thứ Hai |
+| 007 | Phú Yên: "Quản lý trực tiếp" thành "Tráin lý trực tiếp" | Đang theo dõi. Quản lý chưa phản hồi |
+| 008 | Phú Yên: "Kết quả đánh giá" thành "Kết trái đánh giá" | Không sửa. Kết quả đúng là trái đắng |
+| 009 | Phú Yên: "Kết quả đánh giá" ở dòng dưới thành "kết quả quánh giá" | Đang theo dõi |
+| 010 | Phú Yên: "Về chính sách thưởng Tết" thành "Dìa chính sách thưởng Tết" | Không sửa. Chính sách thưởng Tết đã về quê |
+| 011 | Phú Yên: "xin lỗi" thành "xin lẫu" | Không phải lỗi. Quy tắc "ôi" thành "âu" khớp 96% câu thật, kể cả chữ "lỗi" |
 
 ## Chạy trên máy
 
@@ -103,6 +135,7 @@ Toàn bộ prompt dùng để xây dựng sản phẩm được công khai trong
 Giọng Quê HR là sản phẩm châm biếm. Không dùng để gửi email cho nghỉ việc thật. Công ty, khách hàng và chỉ số trên trang là hư cấu.
 
 - Dữ liệu huấn luyện: [ViDia2Std](https://huggingface.co/datasets/Biu3010/ViDia2Std) (CC BY-NC 4.0). Model trong `model/` được huấn luyện từ dữ liệu này nên chỉ dùng cho mục đích phi thương mại.
-- Giọng đọc: Quang Sơn của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0).
+- Giọng đọc: Quang Sơn và Adam của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0).
+- Đặc trưng giọng Phú Yên: Lê Xuân Hoàng (2016), [Sự chuyển đổi một số nguyên âm trong phương ngữ Nam Trung Bộ và hệ quả của nó](https://vjol.info.vn/index.php/pyu/article/download/52871/43585/), Tạp chí Khoa học Trường ĐH Phú Yên số 13; [Tạp chí Công Thương](https://tapchicongthuong.vn/chuyen-chieu-thu-6--la-lung--chat--phu-yen-64928.htm) (2019); và 290 câu "xứ Nẫu" trong ViDia2Std. Chi tiết từng quy tắc ở đầu `phuyen.js`.
 - Runtime: [ONNX Runtime Web](https://onnxruntime.ai/) (MIT).
 - Mã nguồn trang: MIT.

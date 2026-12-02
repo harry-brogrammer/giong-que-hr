@@ -385,16 +385,16 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
 <main id="top">
   <section class="hero">
     <div class="container">
-      <a class="badge" href="#demo"><b>Mới</b><span>Voice note giọng Quang Sơn</span></a>
+      <a class="badge" href="#demo"><b>Mới</b><span>Nhân viên quê Phú Yên</span></a>
       <h1>Tin xấu, nói bằng <span class="hl">giọng quê nhà.</span></h1>
-      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
+      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung hoặc Phú Yên trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
       <div class="cta-row">
         <a class="btn" href="#demo">Soạn email tin xấu
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn sec" href="#bang-gia">Xem bảng giá</a>
       </div>
       <ul class="facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung, Phú Yên</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Miền Bắc, Miền Nam: <b>gói Enterprise</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Học từ <b>7.197</b> câu miền Trung</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chạy trên máy bạn, <b>không gửi email thật</b></span></li>
@@ -421,6 +421,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
               <label for="to">Gửi tới</label>
               <select id="to">
                 <option>Nhân viên quê miền Trung</option>
+                <option>Nhân viên quê Phú Yên</option>
                 <option disabled>Nhân viên quê miền Bắc (gói Enterprise)</option>
                 <option disabled>Nhân viên quê miền Nam (gói Enterprise)</option>
               </select>
@@ -440,11 +441,11 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           </div>
 
           <div class="pane preview" aria-live="polite">
-            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span>Giọng miền Trung</span></div>
+            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span id="paneLabel">Giọng miền Trung</span></div>
             <div class="mail">
               <div class="head">
                 <span>Từ: <b>Phòng Nhân sự</b> &lt;nhansu@congty.example&gt;</span>
-                <span>Tới: <b>Nhân viên quê miền Trung</b></span>
+                <span>Tới: <b id="mailTo">Nhân viên quê miền Trung</b></span>
                 <div class="subj" id="pSubj"></div>
               </div>
               <div class="body" id="pBody"></div>
@@ -737,6 +738,7 @@ document.getElementById("sales").addEventListener("click", () => {
 
 <script type="module">
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.bundle.min.mjs";
+import { phuYen } from "./phuyen.js";
 
 const MODEL = "model/", ORT = "ort/";
 const $ = (id) => document.getElementById(id);
@@ -830,7 +832,78 @@ const TEMPLATES = {
     ["Trân trọng,", "Hột trọng,"],
     ["Ban Giám đốc", "Ban Giám đốc."]],
 };
-const CACHE = new Map(Object.values(TEMPLATES).flat());
+// Email mẫu giọng Phú Yên: đầu ra của model (tiền tố "miền nam: ", giải mã tham lam) + phuYen(). Lưu sẵn để không phải đợi model.
+const PHU_YEN = {
+  "Thông báo về việc chấm dứt hợp đồng lao động": "Thông báo về việc chấm dứt hợp đồng lao động",
+  "Chào em,": "Chào em,",
+  "Công ty rất tiếc phải thông báo với em một tin không vui.": "Công ty rất tiếc phải thông báo với em một tin hông vui.",
+  "Do tình hình kinh doanh năm nay khó khăn, vị trí của em sẽ không còn nữa kể từ ngày mai.": "Do tình hình kinh doanh năm nay khó khăn, vị trí của em sẽ hông còn nữa kể từ ngày mai.",
+  "Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi.": "Em hông làm gì sai cả, chỉ là công ty đã có AI làm việc này rầu.",
+  "Em cứ thu dọn đồ đạc, không ai vội đâu.": "Em cứ thu dọn đồ đạc, hông ai vậu đâu.",
+  "Em đừng mang chuyện này về kể với bố mẹ nhé.": "Em đừng đem chuyện này dìa kể với cha mẹ nghen.",
+  "Thân,": "Xía,",
+  "Phòng Nhân sự": "Phòng Nhân sự",
+  "Về chính sách thưởng Tết năm nay": "Dìa chính sách thưởng Tết năm nay",
+  "Chào cả nhà,": "Chào cả nhà,",
+  "Năm nay ai cũng vất vả, anh biết chứ.": "Năm nay ai cũng vất vả, anh biết chớ.",
+  "Nhưng mà thưởng Tết thì năm nay không có đâu.": "Nhưng mà thưởng Tết thì năm nay hông có đâu.",
+  "Thay vào đó, mỗi người sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc.": "Thay dô đó, mẫu ngừ sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc.",
+  "Mọi người về quê ăn Tết vui vẻ, đừng nghĩ gì nhiều nhé.": "Mọi ngừ dìa quơ ăn Tết vui vẻ, đừng nghĩ gì nhiều nghen.",
+  "Cả nhà thấy vậy có được không nhỉ?": "Cả nhà thấy dẫy có được hông ta?",
+  "Trân trọng,": "Hột trọng,",
+  "Ban Giám đốc": "Ban Giám đốc",
+  "Về việc làm thêm giờ cuối tuần này": "Về việc làm thêm giờ cuối tuần này",
+  "Chào team,": "Chào team,",
+  "Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai.": "Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai.",
+  "Vậy nên cuối tuần này mọi người lên công ty làm thêm nhé.": "Dẫy nên cuối tuần này mọi ngừ lên công ty làm thêm nghen.",
+  "Công ty sẽ lo cơm trưa, còn tiền làm thêm thì mình tính sau.": "Công ty sẽ lo cơm trưa, còn tiền làm thêm thì mình tính sau.",
+  "Ai không đi được thì nhắn riêng cho anh biết lý do là gì.": "Ai hông đi được thì nhắn riêng cho anh biết lý do là gì.",
+  "Trưởng nhóm": "Hột nhóm",
+  "Phản hồi về đề xuất tăng lương của em": "Phản hầu dìa đề xuất tăng lương của em",
+  "Anh đã đọc kỹ đề xuất của em rồi.": "Anh đã đọc kỹ đề xuất của em rầu.",
+  "Em làm việc rất tốt, cả team ai cũng thấy vậy.": "Em làm việc rất tốt, cả team ai cũng thấy dẫy.",
+  "Nhưng ngân sách năm nay không còn nữa, nên chưa tăng lương được.": "Nhưng ngân sách năm nay hông còn nữa, nên chưa tăng lương được.",
+  "Sao em lại hỏi chuyện này vào lúc này?": "Sao em lại hỏi chuyện này dô lúc này?",
+  "Năm sau mình xem lại nhé, giờ em cứ cố gắng thêm đi.": "Năm sau mình coi lại nghen, giờ em cứ cố gắng thêm đi.",
+  "Quản lý trực tiếp": "Tráin lý trực tiếp",
+  "Mời họp nhanh 15 phút": "Mời họp nhanh 15 phút",
+  "Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé.": "Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nghen.",
+  "Không có gì đâu, em đừng lo.": "Hông có gì đâu, em đừng lo.",
+  "Nhớ mang theo laptop và thẻ nhân viên.": "Nhớ đem theo laptop và thẻ nhân viên.",
+  "Có gì không hiểu thì em cứ hỏi lại anh nhé.": "Có gì hông hiểu thì em cứ hỏi lại anh nghen.",
+  "Về việc chi trả lương tháng này": "Dìa việc chi trả lương tháng nè",
+  "Lương tháng này sẽ về muộn một chút, mọi người đừng lo gì nhé.": "Lương tháng này sẽ dìa muộn chút, mọi ngừ đừng lo gì nghen.",
+  "Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong.": "Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong.",
+  "Khách hàng nói là sắp trả rồi, công ty cũng nói với mọi người như vậy.": "Khách hàng nói là sắp trả rầu, công ty cũng nói với mọi ngừ như dẫy.",
+  "Trong lúc chờ, mọi người cứ làm việc bình thường nhé.": "Trong lúc chờ, mọi ngừ cứ làm việc bình thường nghen.",
+  "Phòng Tài chính": "Phòng Tài chính",
+  "Thay đổi cơ cấu báo cáo từ tuần sau": "Thay đẩu cơ cấu báo cáo từ tuần sau",
+  "Từ tuần sau, em sẽ báo cáo trực tiếp cho AI.": "Mai mốt em sẽ báo cáo trực tiếp cho AI.",
+  "Nó làm việc cả ngày lẫn đêm, không cần nghỉ, nên em cứ gửi báo cáo lúc nào cũng được.": "Nó làm việc cả ngày lẫn đêm, hông cần nghỉ, nên em cứ gởi báo cáo lúc nào cũng được.",
+  "Nếu AI giao việc gì không hợp lý, em cứ phản hồi lại cho nó.": "Nếu AI giao việc gì hông hợp lý, em cứ phản hầu lại cho nó.",
+  "Nó sẽ xin lỗi rồi giao lại đúng việc đó.": "Nó sẽ xin lẫu rầu giao lại đúng việc đó.",
+  "Kết quả đánh giá hiệu suất năm nay": "Kết trái đánh giá hiệu suất năm nay",
+  "Năm nay em đã làm việc rất chăm chỉ, ai cũng thấy vậy.": "Năm nay em đã làm việc rất chăm chỉ, ai cũng thấy dẫy.",
+  "Tuy nhiên kết quả đánh giá của em vẫn chưa đạt.": "Tuy nhiên kết quả quánh giá của em vẫn chưa đạt.",
+  "Không phải em làm sai gì, chỉ là chưa đủ.": "Hông phải em làm sai gì, chỉ là chưa đủ.",
+  "Chưa đủ cái gì thì công ty cũng đang tìm hiểu thêm.": "Chưa đủ cái gì thì công ty cũng đang kiếm hiểu thêm.",
+  "Về việc làm việc tại văn phòng 5 ngày mỗi tuần": "Về việc làm việc tại văn phòng 5 ngày mẫu tuần",
+  "Từ tháng sau, mọi người lên văn phòng làm đủ 5 ngày nhé, không có ngoại lệ đâu.": "Từ tháng sau, mọi ngừ lên văn phòng làm đủ 5 ngày nghen, hông có ngoại lệ đâu.",
+  "Công ty thấy mọi người làm ở nhà tốt quá, nên không yên tâm chút nào.": "Công ty thấy mọi ngừ làm ở nhà tốt quá, nên hông yên tâm miếng nào.",
+  "Chỗ gửi xe đã kín, mọi người chịu khó gửi ở bên kia đường nhé.": "Chỗ gửi xe đã kín, mọi ngừ chịu khó gửi ở bên kia đường nghen.",
+  "Ai không đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó.": "Ai hông đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rầu để đó.",
+};
+
+// Mỗi giọng: tiền tố đưa vào model, bước hậu xử lý (nếu có), bộ voice note riêng.
+const REGIONS = {
+  "Nhân viên quê miền Trung": { id: "trung", prefix: "miền trung: ", label: "Giọng miền Trung", voice: "Quang Sơn",
+    cache: Object.values(TEMPLATES).flat() },
+  "Nhân viên quê Phú Yên": { id: "phuyen", prefix: "miền nam: ", post: phuYen, label: "Giọng Phú Yên", voice: "Adam",
+    cache: Object.entries(PHU_YEN) },
+};
+let region = REGIONS["Nhân viên quê miền Trung"];
+const ckey = (s) => `${region.id}|${s}`;
+const CACHE = new Map(Object.values(REGIONS).flatMap((r) => r.cache.map(([vi, out]) => [`${r.id}|${vi}`, out])));
 
 // Nghĩa của chữ địa phương (theo bảng phép thay của baseline từ điển, outputs/baselines/lexicon_top.md)
 const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / nào", "hè": "nhỉ", "chơ": "chứ", "răng": "sao", tui: "tôi",
@@ -838,11 +911,20 @@ const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / 
   "gấy": "gái", "tề": "kìa", "nác": "nước", "mệ": "bà", "túi": "tối", "trốc": "đầu", "vô": "vào", "bơ": "nên", "sèm": "thèm",
   "mướt": "ướt", "dừ": "giờ (bây giờ)", "chừ": "giờ (bây giờ)", "nỏ": "không", "ả": "cô ấy", "cổ": "cô ấy", "ổng": "ông ấy",
   "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang", "bui": "vui (?)",
-  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
+  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng",
+  // Phú Yên (phuyen.js; nghĩa theo ViDia2Std)
+  "rầu": "rồi", "thâu": "thôi", "dìa": "về", "dô": "vào", "dẫy": "vậy", "hông": "không", "nẫu": "người ta", "quơ": "quê",
+  "ngừ": "người", "chớ": "chứ", "nghen": "nhé", "phẻ": "khỏe", "mẫu": "mỗi", "hầu": "hồi", "vậu": "vội", "lẫu": "lỗi",
+  "đẩu": "đổi", "tấu": "tối", "nậu": "nội", "gởi": "gửi", "thiệt": "thật", "nhứt": "nhất", "na": "à", "cha": "bố",
+  "miếng": "chút", "ta": "nhỉ", "kiếm": "tìm", "nè": "này", "trái": "quả", "tráin": "quản (?)", "quánh": "đánh (?)" };
 
 // Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
 let AUDIO = {};
 fetch("audio.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO = j; refreshPlay(); quizRender(); }).catch(() => {});
+// Phú Yên có bộ voice note riêng (scripts/tts_phuyen.py), vì cùng một câu chữ nhưng người đọc khác
+const VOICE = { trung: () => AUDIO, phuyen: () => AUDIO_PY };
+let AUDIO_PY = {};
+fetch("audio-phuyen.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO_PY = j; refreshPlay(); }).catch(() => {});
 const player = new Audio();
 let queue = [], lines = [], playing = false;
 player.addEventListener("ended", () => playNext());
@@ -853,13 +935,15 @@ function playNext() {
 }
 function playLines(ls) {
   if (playing) { player.pause(); queue = []; playing = false; refreshPlay(); return; }
-  queue = ls.map((l) => AUDIO[l]); playing = true; refreshPlay(); playNext();
+  const A = VOICE[region.id]();
+  queue = ls.map((l) => A[l]); playing = true; refreshPlay(); playNext();
 }
 function refreshPlay() {
-  const ok = lines.length > 0 && lines.every((l) => AUDIO[l]);
+  const A = VOICE[region.id]();
+  const ok = lines.length > 0 && lines.every((l) => A[l]);
   $("play").disabled = !ok;
   $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? "Quang Sơn đọc · bấm để nghe" : "Chỉ có ở email mẫu";
+  $("playSub").textContent = ok ? `${region.voice} đọc · bấm để nghe` : "Chỉ có ở email mẫu";
 }
 $("play").addEventListener("click", () => playLines(lines));
 
@@ -908,16 +992,17 @@ const tidy = (src, out) => {
 };
 async function convert(src) {
   if (!src.trim()) return "";
-  if (CACHE.has(src)) return CACHE.get(src);
+  if (CACHE.has(ckey(src))) return CACHE.get(ckey(src));
   if (!dec) return null;
-  const out = tidy(src, await translate(`miền trung: ${src}`));
-  CACHE.set(src, out);
+  let out = tidy(src, await translate(region.prefix + src));
+  if (region.post) out = region.post(out, src);
+  CACHE.set(ckey(src), out);
   return out;
 }
 async function localize() {
   if (busy) return;
   const subj = $("subj").value.trim(), body = $("body").value.split("\n").map((l) => l.trim());
-  const need = [subj, ...body].filter((l) => l && !CACHE.has(l));
+  const need = [subj, ...body].filter((l) => l && !CACHE.has(ckey(l)));
   if (need.length && !dec) { $("stText").textContent = "Model chưa tải xong, đợi một chút rồi bấm lại."; return; }
   busy = true; $("go").disabled = true;
   if (need.length) $("pBody").style.opacity = 0.5;
@@ -948,6 +1033,13 @@ async function localize() {
   refreshPlay();
 }
 $("go").addEventListener("click", localize);
+$("to").addEventListener("change", (e) => {
+  region = REGIONS[e.target.value];
+  $("paneLabel").textContent = region.label;
+  $("mailTo").textContent = e.target.value;
+  if (playing) { player.pause(); queue = []; playing = false; }
+  localize();
+});
 
 // Khách hàng nói gì (câu miền Trung là đầu ra của model; câu không có nghĩa đi kèm là tiếng phổ thông)
 const QUOTES = [
@@ -1085,7 +1177,10 @@ async function translate(text, maxNew = 96) {
   }
   return tok.decode(out);
 }
-window.__mt = { translate: async (t) => tidy(t, await translate(`miền trung: ${t}`)) };
+window.__mt = {
+  translate: async (t) => tidy(t, await translate(`miền trung: ${t}`)),
+  phuYen: async (t) => phuYen(tidy(t, await translate(`miền nam: ${t}`)), t),
+};
 
 loadTemplate(active);
 
