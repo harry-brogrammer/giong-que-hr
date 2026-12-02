@@ -53,7 +53,7 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Runtime | ONNX Runtime Web (WASM) | |
 | Giọng Phú Yên | Model miền Nam (cùng file) + `phuyen.js` | 23 phép thay từ và 1 quy tắc biến âm, mỗi quy tắc ghi nguồn |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
-| Voice note Phú Yên | VieNeu-TTS, clone từ 7 giây giọng một người Phú Yên thật (đã đồng ý) | Máy bắt chước giọng, không phải người đó đọc từng câu |
+| Voice note Phú Yên | VieNeu-TTS, clone từ 7 giây giọng một người Phú Yên thật (đã đồng ý), đọc theo âm Phú Yên (ADR-006) | Máy bắt chước giọng, không phải người đó đọc từng câu |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -99,6 +99,14 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 **Quyết định.** Gỡ. Trong 290 câu bình luận thật, 0/25 người viết "Tớt", 0/11 người viết "nem". Người Phú Yên đọc như vậy, nhưng không viết như vậy.
 
 **Hệ quả.** Thưởng Tết vẫn viết là thưởng Tết. Thưởng vẫn không có.
+
+### ADR-006: Viết "Tết", đọc "Tớc"
+
+**Bối cảnh.** Sau ADR-005, chữ viết đã đúng kiểu Phú Yên. Nhưng bộ đọc của VieNeu đổi chữ ra âm theo giọng Bắc, nên giọng Phú Yên được clone vẫn bị bắt đọc "Tết" như người Hà Nội. Người nghe đánh giá: gượng.
+
+**Quyết định.** Chữ hiển thị giữ nguyên. Riêng phần máy đọc được đổi sang âm Phú Yên: ngã đọc như hỏi, "-n" thành "-ng", "-t" thành "-c", "anh" thành "an", "ê" thành "ơ", "ă" thành "e" (theo đúng bài báo đã gỡ ở ADR-005). Mỗi câu đọc 3 lần, giữ lần rõ nhất.
+
+**Hệ quả.** Thưởng Tết viết là "Tết", đọc là "Tớc". Thưởng vẫn không có, đọc kiểu nào cũng vậy.
 
 ## Lỗi đã biết
 
