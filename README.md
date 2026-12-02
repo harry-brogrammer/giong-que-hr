@@ -53,7 +53,7 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Runtime | ONNX Runtime Web (WASM) | |
 | Giọng Phú Yên | Model miền Nam (cùng file) + `phuyen.js` | 23 phép thay từ và 1 quy tắc biến âm, mỗi quy tắc ghi nguồn |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
-| Voice note Phú Yên | Giọng Adam (VieNeu-TTS) | Adam là người miền Nam. Chưa có giọng Phú Yên nào nhận đọc |
+| Voice note Phú Yên | Giọng Quang Sơn (VieNeu-TTS) | Quang Sơn là người miền Trung, không phải Phú Yên. Giọng Phú Yên thật đang được tuyển |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -135,7 +135,7 @@ Toàn bộ prompt dùng để xây dựng sản phẩm được công khai trong
 Giọng Quê HR là sản phẩm châm biếm. Không dùng để gửi email cho nghỉ việc thật. Công ty, khách hàng và chỉ số trên trang là hư cấu.
 
 - Dữ liệu huấn luyện: [ViDia2Std](https://huggingface.co/datasets/Biu3010/ViDia2Std) (CC BY-NC 4.0). Model trong `model/` được huấn luyện từ dữ liệu này nên chỉ dùng cho mục đích phi thương mại.
-- Giọng đọc: Quang Sơn và Adam của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0).
+- Giọng đọc: Quang Sơn của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0).
 - Đặc trưng giọng Phú Yên: Lê Xuân Hoàng (2016), [Sự chuyển đổi một số nguyên âm trong phương ngữ Nam Trung Bộ và hệ quả của nó](https://vjol.info.vn/index.php/pyu/article/download/52871/43585/), Tạp chí Khoa học Trường ĐH Phú Yên số 13; [Tạp chí Công Thương](https://tapchicongthuong.vn/chuyen-chieu-thu-6--la-lung--chat--phu-yen-64928.htm) (2019); và 290 câu "xứ Nẫu" trong ViDia2Std. Chi tiết từng quy tắc ở đầu `phuyen.js`.
 - Runtime: [ONNX Runtime Web](https://onnxruntime.ai/) (MIT).
 - Mã nguồn trang: MIT.
