@@ -53,7 +53,7 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Runtime | ONNX Runtime Web (WASM) | |
 | Giọng Phú Yên | Model miền Nam (cùng file) + `phuyen.js` | 23 phép thay từ và 1 quy tắc biến âm, mỗi quy tắc ghi nguồn |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
-| Voice note Phú Yên | VieNeu-TTS clone từ 7 giây giọng một người Phú Yên | Máy bắt chước giọng, chưa phải người thật đọc |
+| Voice note Phú Yên | VieNeu-TTS, clone từ 7 giây giọng một người Phú Yên thật (đã đồng ý) | Máy bắt chước giọng, không phải người đó đọc từng câu |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
