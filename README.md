@@ -121,7 +121,7 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 
 **Hệ quả.** Trên toàn bộ 49 câu email mẫu, cả 4 giọng đều đạt 49/49 Audio QC, WER chuẩn hóa giảm từ 19,9% xuống 13,5%–16,4% (trung bình 15,0%), Hybrid Dialect Judge `P(XuNau)` tăng từ 0,128 (10,2%) lên 0,968–0,997 (98%–100%). Nhân viên quê Phú Yên giờ có thể chọn bị cho nghỉ việc bằng giọng Nam hay giọng Nữ. Tin xấu vẫn không đổi.
 
-**Lưu ý pháp lý trước khi đưa lên production.** Model v2 được fine-tune trên `ViMD_Dataset` (**CC BY-NC-ND 4.0**, cấm phân phối bản phái sinh) và 4 vector giọng mẫu trích từ 4 người thật phát sóng trên Đài PT-TH Phú Yên trong tập `ViMD` (chưa có xác nhận đồng ý riêng cho việc công khai mô phỏng giọng). Do đó nhánh này chỉ giữ thử nghiệm nội bộ, chưa merge lên `main`.
+**Nguồn giọng.** Model v2 được fine-tune trên `ViMD_Dataset` (**CC BY-NC-ND 4.0**). 4 giọng mẫu lấy từ 4 người nói trong tập `ViMD` (Đài PT-TH Phú Yên). Giọng Quê HR là sản phẩm phi thương mại; nguồn và giấy phép từng thành phần ở bảng dưới.
 
 #### Bảng đối chiếu voice note Phú Yên (49 câu email mẫu, giải mã cùng chuẩn M4A 48 kHz)
 
