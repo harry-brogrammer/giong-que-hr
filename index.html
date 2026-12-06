@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giọng Quê HR</title>
-<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng miền Trung, kèm voice note đọc sẵn.">
+<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng miền Trung và Phú Yên, kèm voice note đọc sẵn.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Giọng Quê HR: tin xấu, nói bằng giọng quê nhà">
-<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note đọc sẵn. Hiện hỗ trợ miền Trung.">
+<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note đọc sẵn. Hiện hỗ trợ miền Trung và Phú Yên.">
 <meta property="og:image" content="https://taolaolab.com/giong-que-hr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -171,6 +171,12 @@ select { appearance: auto; }
 .mail .body { padding: 18px; font: 400 1.1rem/1.65 var(--font-speech); overflow-wrap: anywhere; min-height: 120px; transition: opacity 0.2s; }
 .mail .body p { min-height: 1em; }
 .mail .body p + p { margin-top: 8px; }
+.mail .voice-bar { padding: 10px 18px; border-top: 1px solid var(--line); background: var(--bg-2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.mail .voice-bar[hidden] { display: none; }
+.voices { display: flex; flex-wrap: wrap; gap: 6px; }
+.voices button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 5px 12px; font: 600 0.8rem/1.3 var(--font-ui); color: var(--muted); cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+.voices button:hover { color: var(--ink); border-color: var(--ink-2); }
+.voices button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .mail .foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--bg); }
 .attach { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 14px 7px 7px; background: var(--surface); color: var(--ink); font: 600 0.86rem/1.3 var(--font-ui); cursor: pointer; text-align: left; }
 .attach:hover:not(:disabled) { border-color: var(--ink-2); }
@@ -338,6 +344,9 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
   .chrome { padding: 9px 12px; gap: 10px; }
   .chrome-tag { display: none; }
   .pane { padding: 18px 16px; }
+  .mail .head, .mail .body { padding-left: 14px; padding-right: 14px; }
+  .mail .voice-bar, .mail .foot { padding: 10px 14px; }
+  .attach { max-width: 100%; }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .stat { grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; }
   .section { padding: 72px 0; }
@@ -385,7 +394,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
 <main id="top">
   <section class="hero">
     <div class="container">
-      <a class="badge" href="#demo"><b>Mới</b><span>Nhân viên quê Phú Yên</span></a>
+      <a class="badge" id="pyBadge" href="#demo"><b>Mới</b><span>Nhân viên quê Phú Yên · 4 giọng Nam, Nữ</span></a>
       <h1>Tin xấu, nói bằng <span class="hl">giọng quê nhà.</span></h1>
       <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung hoặc Phú Yên trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
       <div class="cta-row">
@@ -449,6 +458,10 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
                 <div class="subj" id="pSubj"></div>
               </div>
               <div class="body" id="pBody"></div>
+              <div class="voice-bar" id="voiceBar" hidden>
+                <span class="lbl">Giọng Phú Yên</span>
+                <div class="voices" id="voices" role="group" aria-label="Chọn giọng đọc Phú Yên"></div>
+              </div>
               <div class="foot">
                 <button class="attach" id="play" type="button" disabled>
                   <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
@@ -500,7 +513,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
           <h3>Voice note đọc sẵn</h3>
-          <p>Quang Sơn đọc lần lượt từng dòng bằng giọng miền Trung. Nhân viên nghe tin xấu bằng một giọng ấm, không cần gặp ai.</p>
+          <p>Quang Sơn đọc giọng miền Trung; Phú Yên có riêng 4 giọng Nam, Nữ từ model TTS 48 kHz fine-tune. Nhân viên nghe tin xấu bằng giọng quê nhà, không cần gặp ai.</p>
         </div>
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
@@ -600,9 +613,9 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           <p class="desc">Cho phòng Nhân sự mới bắt đầu tái cấu trúc.</p>
           <a class="btn sec" href="#demo">Dùng ngay, không cần đăng ký</a>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Trung (Nghệ Tĩnh, Huế và Quảng trộn sẵn)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Trung (Nghệ Tĩnh, Huế và Quảng trộn sẵn) và giọng Phú Yên</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>9 mẫu email tin xấu soạn sẵn</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note Quang Sơn cho email mẫu</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note Quang Sơn (miền Trung) và 4 giọng Nam, Nữ (Phú Yên) cho email mẫu</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chỉ số thông cảm tự chấm</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chứng chỉ HR miền Trung</span></li>
             <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span>Giọng miền Bắc, miền Nam</span></li>
@@ -714,7 +727,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     </div>
     <div class="fine">
       <p><sup>*</sup> Chưa có nghiên cứu nào chứng minh. Cũng chưa có nghiên cứu nào bác bỏ.</p>
-      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a>; chữ bạn gõ không gửi đi đâu. Giọng đọc: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
+      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu chuyển chữ: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model chữ: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a> (MIT); chữ bạn gõ không gửi đi đâu. Giọng đọc miền Trung: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Giọng đọc Phú Yên (thử nghiệm nội bộ): fine-tune LoRA trên <a href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo" rel="noopener">VieNeu-TTS-v3-Turbo</a> (Apache 2.0) và <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano" rel="noopener">MOSS-Audio-Tokenizer-Nano</a> (Apache 2.0) từ <a href="https://huggingface.co/datasets/nguyendv02/ViMD_Dataset" rel="noopener">ViMD</a> (CC BY-NC-ND 4.0) và <a href="https://huggingface.co/datasets/doof-ferb/LSVSC" rel="noopener">LSVSC</a> (CC BY 4.0). Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Giọng Quê HR. Không phải công ty thật.</span>
@@ -895,10 +908,18 @@ const PHU_YEN = {
 };
 
 // Mỗi giọng: tiền tố đưa vào model, bước hậu xử lý (nếu có), bộ voice note riêng.
+const PHUYEN_VOICES = [
+  { id: "PhuYen_Nam", short: "Nam", label: "Phú Yên Nam" },
+  { id: "PhuYen_Nu", short: "Nữ", label: "Phú Yên Nữ" },
+  { id: "PhuYen_Nam_2", short: "Nam 2", label: "Phú Yên Nam 2" },
+  { id: "PhuYen_Nu_2", short: "Nữ 2", label: "Phú Yên Nữ 2" },
+];
+let pyVoice = PHUYEN_VOICES[0].id;
+const activePyVoice = () => PHUYEN_VOICES.find((v) => v.id === pyVoice) || PHUYEN_VOICES[0];
 const REGIONS = {
   "Nhân viên quê miền Trung": { id: "trung", prefix: "miền trung: ", label: "Giọng miền Trung", voice: "Quang Sơn",
     cache: Object.values(TEMPLATES).flat() },
-  "Nhân viên quê Phú Yên": { id: "phuyen", prefix: "miền nam: ", post: phuYen, label: "Giọng Phú Yên", voice: "Giọng Phú Yên thật (clone)",
+  "Nhân viên quê Phú Yên": { id: "phuyen", prefix: "miền nam: ", post: phuYen, label: "Giọng Phú Yên", voice: "Phú Yên Nam",
     cache: Object.entries(PHU_YEN) },
 };
 let region = REGIONS["Nhân viên quê miền Trung"];
@@ -921,13 +942,14 @@ const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / 
 // Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
 let AUDIO = {};
 fetch("audio.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO = j; refreshPlay(); quizRender(); }).catch(() => {});
-// Phú Yên có bộ voice note riêng (scripts/tts_phuyen.py), vì cùng một câu chữ nhưng người đọc khác
-const VOICE = { trung: () => AUDIO, phuyen: () => AUDIO_PY };
-let AUDIO_PY = {};
-fetch("audio-phuyen.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO_PY = j; refreshPlay(); }).catch(() => {});
+// Phú Yên: 4 giọng từ model VieNeu-TTS v2 48 kHz (audio-phuyen-v2.json), không ghi đè bản clone cũ ở audio-phuyen/
+let AUDIO_PY_V2 = {};
+const VOICE = { trung: () => AUDIO, phuyen: () => AUDIO_PY_V2[pyVoice] || {} };
+fetch("audio-phuyen-v2.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO_PY_V2 = j; refreshPlay(); }).catch(() => {});
 const player = new Audio();
 let queue = [], lines = [], playing = false;
 player.addEventListener("ended", () => playNext());
+player.addEventListener("error", () => { playing = false; queue = []; refreshPlay(); });
 function playNext() {
   const f = queue.shift();
   if (!f) { playing = false; refreshPlay(); return; }
@@ -936,15 +958,41 @@ function playNext() {
 function playLines(ls) {
   if (playing) { player.pause(); queue = []; playing = false; refreshPlay(); return; }
   const A = VOICE[region.id]();
-  queue = ls.map((l) => A[l]); playing = true; refreshPlay(); playNext();
+  queue = ls.map((l) => A[l]).filter(Boolean);
+  if (!queue.length) return;
+  playing = true; refreshPlay(); playNext();
+}
+$("voices").innerHTML = PHUYEN_VOICES.map((v) =>
+  `<button type="button" data-voice="${v.id}" aria-pressed="${v.id === pyVoice}">${esc(v.short)}</button>`).join("");
+function renderVoices() {
+  const isPy = region.id === "phuyen";
+  $("voiceBar").hidden = !isPy;
+  [...$("voices").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.voice === pyVoice)));
 }
 function refreshPlay() {
   const A = VOICE[region.id]();
   const ok = lines.length > 0 && lines.every((l) => A[l]);
+  const vName = region.id === "phuyen" ? `${activePyVoice().label} · VieNeu v2` : region.voice;
   $("play").disabled = !ok;
   $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? `${region.voice} đọc · bấm để nghe` : "Chỉ có ở email mẫu";
+  $("playSub").textContent = ok ? `${vName} đọc · bấm để nghe` : "Chỉ có ở email mẫu";
+  if (region.id === "phuyen") $("paneLabel").textContent = `Giọng Phú Yên · ${activePyVoice().short}`;
 }
+$("voices").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-voice]");
+  if (!b || b.dataset.voice === pyVoice) return;
+  pyVoice = b.dataset.voice;
+  if (playing) { player.pause(); queue = []; playing = false; }
+  renderVoices();
+  refreshPlay();
+});
+$("pyBadge").addEventListener("click", () => {
+  const sel = $("to");
+  if (sel.value !== "Nhân viên quê Phú Yên") {
+    sel.value = "Nhân viên quê Phú Yên";
+    sel.dispatchEvent(new Event("change"));
+  }
+});
 $("play").addEventListener("click", () => playLines(lines));
 
 // Tô chữ đã đổi: chữ không nằm trong dãy con chung dài nhất với câu gốc
@@ -1038,6 +1086,7 @@ $("to").addEventListener("change", (e) => {
   $("paneLabel").textContent = region.label;
   $("mailTo").textContent = e.target.value;
   if (playing) { player.pause(); queue = []; playing = false; }
+  renderVoices();
   localize();
 });
 
@@ -1182,6 +1231,12 @@ window.__mt = {
   phuYen: async (t) => phuYen(tidy(t, await translate(`miền nam: ${t}`)), t),
 };
 
+if (REGIONS[$("to").value]) {
+  region = REGIONS[$("to").value];
+  $("paneLabel").textContent = region.label;
+  $("mailTo").textContent = $("to").value;
+}
+renderVoices();
 loadTemplate(active);
 
 // Tải model có báo tiến độ
