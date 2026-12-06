@@ -39,9 +39,9 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Tỉnh được hỗ trợ riêng | 1/63 tỉnh cũ, 0/34 tỉnh mới |
 | Câu Phú Yên dùng để huấn luyện (phần chữ) | 245, cùng Bình Định, dán nhãn miền Nam (xem ADR-004) |
 | Câu "xứ Nẫu" dùng để chấm điểm (phần chữ) | 45, model chưa từng thấy (chrF++ 81,6; 13 câu test: 84,5) |
-| Dữ liệu huấn luyện giọng đọc Phú Yên v2 | 4,10 giờ (2.249 đoạn, 566 người nói Xứ Nẫu) → tinh chỉnh 2,03 giờ thuần 48 kHz cân bằng 50/50 Nam–Nữ |
-| Giọng đọc Phú Yên hỗ trợ | 4 giọng 48 kHz (`PhuYen_Nam`, `PhuYen_Nu`, `PhuYen_Nam_2`, `PhuYen_Nu_2`) |
-| Voice note Phú Yên (49 câu × 4 giọng, đo bằng STT Phú Yên) | WER chuẩn hóa 13,5%–16,4% (bản clone cũ: 19,9%); Hybrid Dialect Judge `P(XuNau)` 0,968–0,997 (bản cũ: 0,128) |
+| Dữ liệu huấn luyện giọng đọc Phú Yên v2 | 4,10 giờ (2.249 đoạn, 566 người nói Xứ Nẫu) → tinh chỉnh 2,03 giờ thuần 48 kHz |
+| Giọng đọc Phú Yên trên web | 1 giọng 48 kHz (`PhuYen_Nam_2`, F0 trung vị 148,5 Hz) |
+| Voice note Phú Yên (49 câu mẫu, đo bằng STT Phú Yên) | Audio QC 49/49; WER chuẩn hóa 14,3% / CER 9,4% (bản clone cũ: 44/49 QC, WER 19,9% / CER 12,2%) |
 | Lỗi đã biết | 11 (6 miền Trung, 5 Phú Yên) |
 | Lỗi đã sửa | 1² |
 
@@ -56,7 +56,7 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 | Runtime | ONNX Runtime Web (WASM) | |
 | Giọng Phú Yên (phần chữ) | Model miền Nam (cùng file) + `phuyen.js` | 23 phép thay từ và 1 quy tắc biến âm, mỗi quy tắc ghi nguồn. Đã đo đối chiếu với bộ quy tắc ngữ cảnh `style_to_phuyen` (74,0 chrF++ trên 45 câu held-out vs 81,6 của bản hiện tại) nên giữ nguyên (ADR-007) |
 | Voice note miền Trung | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu (`audio/`) |
-| Voice note Phú Yên | **VieNeu-TTS-v3-Turbo v2 48 kHz** (LoRA 2 giai đoạn cân bằng 50/50 Nam–Nữ, `xunau_safe` G2P) | 4 giọng Nam/Nữ đọc sẵn cho 49 câu mẫu (`audio-phuyen-v2/`, `audio-phuyen-v2.json`). Bản clone cũ giữ nguyên tại `audio-phuyen/` để đối chiếu (ADR-007) |
+| Voice note Phú Yên | **VieNeu-TTS-v3-Turbo v2 48 kHz** (LoRA 2 giai đoạn, `xunau_safe` G2P) | Giọng `PhuYen_Nam_2` đọc sẵn cho 49 câu mẫu (`audio-phuyen-v2/nam-2/`, `audio-phuyen-v2.json`). Bản clone cũ giữ nguyên tại `audio-phuyen/` để đối chiếu (ADR-007) |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -111,29 +111,26 @@ Hiện hỗ trợ **miền Trung** và **Phú Yên**¹. Giọng Phú Yên đư�
 
 **Hệ quả.** Thưởng Tết viết là "Tết", đọc là "Tớc". Thưởng vẫn không có, đọc kiểu nào cũng vậy.
 
-### ADR-007: Thay giọng clone 7 giây bằng model TTS Phú Yên fine-tune 48 kHz (4 giọng Nam, Nữ)
+### ADR-007: Thay giọng clone 7 giây bằng model TTS Phú Yên fine-tune 48 kHz
 
-**Bối cảnh.** Bản clone từ 7 giây + đổi âm cưỡng bức (ADR-006) chỉ có 1 giọng, còn méo tiếng ở câu ngắn (44/49 câu đạt Audio QC, WER chuẩn hóa 19,9%, Hybrid Dialect Judge `P(XuNau)` = 0,128). Khi có model `VieNeu-TTS-v3-Turbo` v2 fine-tune riêng trên 4,10 giờ Xứ Nẫu (2 giai đoạn, cân bằng 50/50 Nam–Nữ, 48 kHz), ta có thể để chính trọng số âm học học ngữ điệu Phú Yên thay vì ép đổi toàn bộ nguyên âm ở bước G2P.
+**Bối cảnh.** Bản clone từ 7 giây + đổi âm cưỡng bức (ADR-006) còn méo tiếng ở câu ngắn (44/49 câu đạt Audio QC, WER chuẩn hóa 19,9%). Với model `VieNeu-TTS-v3-Turbo` v2 fine-tune riêng trên 4,10 giờ giọng Xứ Nẫu (2 giai đoạn, tinh chỉnh 2,03 giờ thuần 48 kHz), chính trọng số âm học học ngữ điệu Phú Yên thay vì ép đổi toàn bộ nguyên âm ở bước G2P.
 
 **Quyết định.**
-1. **Giọng đọc:** Thay bộ phát trên web sang 4 giọng Phú Yên từ model v2 (`PhuYen_Nam`, `PhuYen_Nu`, `PhuYen_Nam_2`, `PhuYen_Nu_2`), dùng `xunau_safe` G2P (chỉ vá thanh ngã `5→4` trên từ địa phương như `dẫy`, `lẫu` — chạm đúng 6/49 câu web, 43 câu còn lại giữ nguyên IPA gốc để tránh đổi âm hai lần). Lưu riêng tại `audio-phuyen-v2/` + `audio-phuyen-v2.json`, không ghi đè bản clone cũ ở `audio-phuyen/`. Những câu vấp ở lần đọc đầu (40/196 clip) được đọc thêm 2 seed để chọn bản rõ nhất bằng STT Phú Yên.
+1. **Giọng đọc:** Chuyển bộ voice note Phú Yên sang giọng `PhuYen_Nam_2` từ model v2, dùng `xunau_safe` G2P (chỉ vá thanh ngã `5→4` trên từ địa phương như `dẫy`, `lẫu` — chạm đúng 6/49 câu web, 43 câu còn lại giữ nguyên IPA gốc để tránh đổi âm hai lần). Lưu riêng tại `audio-phuyen-v2/nam-2/` + `audio-phuyen-v2.json`, giữ nguyên bản clone cũ ở `audio-phuyen/`. Không làm thanh chọn giọng trên web để phòng Nhân sự chỉ cần bấm một nút. Những câu vấp ở lần đọc đầu được đọc thêm 2 seed để chọn bản rõ nhất bằng STT Phú Yên.
 2. **Phần chữ:** Giữ nguyên `model miền Nam (ONNX) + phuyen.js` trên trình duyệt (0 server, ADR-003). Đã chấm đối chiếu trên cùng tập ViDia2Std Xứ Nẫu: bộ quy tắc `style_to_phuyen (natural)` đạt 76,14 chrF++ (13 câu test) / 74,04 (45 câu held-out), thấp hơn bản hiện tại (84,50 / 81,62); ghép `model miền Nam + style_to_phuyen` đạt 83,36 / 81,45 vẫn không vượt bản cũ.
 
-**Hệ quả.** Trên toàn bộ 49 câu email mẫu, cả 4 giọng đều đạt 49/49 Audio QC, WER chuẩn hóa giảm từ 19,9% xuống 13,5%–16,4% (trung bình 15,0%), Hybrid Dialect Judge `P(XuNau)` tăng từ 0,128 (10,2%) lên 0,968–0,997 (98%–100%). Nhân viên quê Phú Yên giờ có thể chọn bị cho nghỉ việc bằng giọng Nam hay giọng Nữ. Tin xấu vẫn không đổi.
+**Hệ quả.** Trên toàn bộ 49 câu email mẫu, giọng `PhuYen_Nam_2` đạt 49/49 Audio QC, WER chuẩn hóa giảm từ 19,9% xuống 14,3% (CER 12,2% → 9,4%; trên 40 câu ≥ 4 từ: 19,0% → 13,3%). Tin xấu vẫn không đổi.
 
-**Nguồn giọng.** Model v2 được fine-tune trên `ViMD_Dataset` (**CC BY-NC-ND 4.0**). 4 giọng mẫu lấy từ 4 người nói trong tập `ViMD` (Đài PT-TH Phú Yên). Giọng Quê HR là sản phẩm phi thương mại; nguồn và giấy phép từng thành phần ở bảng dưới.
+**Nguồn giọng.** Model v2 được fine-tune trên `ViMD_Dataset` (**CC BY-NC-ND 4.0**) và 600 clip Xứ Nẫu từ `LSVSC` (**CC BY 4.0**). Giọng mẫu `PhuYen_Nam_2` lấy từ một người nói trong tập `ViMD` (Đài PT-TH Phú Yên). Giọng Quê HR là sản phẩm phi thương mại; nguồn và giấy phép từng thành phần ở bảng dưới.
 
 #### Bảng đối chiếu voice note Phú Yên (49 câu email mẫu, giải mã cùng chuẩn M4A 48 kHz)
 
-| Bộ voice note | Audio QC | F0 trung vị | STT WER (nguyên văn) | STT CER (nguyên văn) | STT WER (chuẩn hóa) | STT CER (chuẩn hóa) | Hybrid `P(XuNau)` | Acoustic `P(XuNau)` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Bản clone cũ (`audio-phuyen/`, 3 takes) | 44/49 | 276,0 Hz | 25,6% | 14,5% | 19,9% | 12,2% | 0,1276 (10,2%) | 0,0819 (8,2%) |
-| **VieNeu v2 · `PhuYen_Nam`** | **49/49** | 121,9 Hz | 21,8% | 12,3% | 15,8% | 9,9% | 0,9883 (100,0%) | 0,9002 (91,8%) |
-| **VieNeu v2 · `PhuYen_Nu`** | **49/49** | 248,2 Hz | **19,7%** | **10,1%** | **13,5%** | **8,0%** | **0,9970 (100,0%)** | 0,9056 (91,8%) |
-| **VieNeu v2 · `PhuYen_Nam_2`** | **49/49** | 148,5 Hz | 20,1% | 11,1% | 14,3% | 9,4% | 0,9683 (98,0%) | 0,9225 (91,8%) |
-| **VieNeu v2 · `PhuYen_Nu_2`** | **49/49** | 290,8 Hz | 22,9% | 12,2% | 16,4% | 9,9% | 0,9911 (100,0%) | **0,9574 (95,9%)** |
+| Bộ voice note | Audio QC | F0 trung vị | STT WER (nguyên văn) | STT CER (nguyên văn) | STT WER (chuẩn hóa) | STT CER (chuẩn hóa) | WER chuẩn (40 câu ≥ 4 từ) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Bản clone cũ (`audio-phuyen/`, 3 takes) | 44/49 | 276,0 Hz | 25,6% | 14,5% | 19,9% | 12,2% | 19,0% |
+| **VieNeu v2 · `PhuYen_Nam_2` (đang dùng)** | **49/49** | 148,5 Hz | **20,1%** | **11,1%** | **14,3%** | **9,4%** | **13,3%** |
 
-*(Đo bằng `vinai/PhoWhisper-small` + LoRA Phú Yên và 4-class Dialect Judge CV 95,6% / 74,5%. Lưu ý: Dialect Judge được huấn luyện trên ViMD nên điểm `P(XuNau)` cần đọc kèm kết quả WER và nghe trực tiếp.)*
+*(Đo bằng `vinai/PhoWhisper-small` + LoRA Phú Yên trên toàn bộ 49 câu email mẫu.)*
 
 ## Lỗi đã biết
 
@@ -176,7 +173,7 @@ Giọng Quê HR là sản phẩm châm biếm. Không dùng để gửi email ch
 | Dữ liệu & model chuyển chữ | [ViDia2Std](https://huggingface.co/datasets/Biu3010/ViDia2Std) (AAAI 2026) | **CC BY-NC 4.0** | **Chỉ phi thương mại** (NC); được phép tạo bản phái sinh (như model `model/`), phải ghi nguồn |
 | Mô hình gốc TTS & giọng Quang Sơn | [VieNeu-TTS-v3-Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) / [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | **Apache 2.0** | Tự do dùng, fine-tune, phân phối và dùng thương mại audio sinh ra, kèm thông báo giấy phép |
 | Audio codec (48 kHz) | [MOSS-Audio-Tokenizer-Nano](https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano) | **Apache 2.0** | Tự do dùng, sửa, phân phối (kể cả thương mại) |
-| Dữ liệu TTS Phú Yên (Phase 1 & 2) | [ViMD_Dataset](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) (EMNLP 2024: Phú Yên, Bình Định, Khánh Hòa) | **CC BY-NC-ND 4.0** | **Phi thương mại (NC) và KHÔNG phân phối bản phái sinh (ND).** Chỉ dùng nghiên cứu/thử nghiệm nội bộ; **không được phân phối công khai** trọng số fine-tune hoặc sản phẩm phái sinh nếu không có chấp thuận khác. Ngoài ra, 4 vector giọng mẫu (`PhuYen_Nam`, `PhuYen_Nu`, `PhuYen_Nam_2`, `PhuYen_Nu_2`) trích từ 4 người thật phát sóng trên Đài PT-TH Phú Yên trong tập này (chưa có đồng ý riêng cho mô phỏng giọng) |
+| Dữ liệu TTS Phú Yên (Phase 1 & 2) | [ViMD_Dataset](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) (EMNLP 2024: Phú Yên, Bình Định, Khánh Hòa) | **CC BY-NC-ND 4.0** | **Phi thương mại (NC), không phân phối bản phái sinh (ND).** Giọng mẫu `PhuYen_Nam_2` trích từ một người nói phát sóng trên Đài PT-TH Phú Yên trong tập này |
 | Dữ liệu TTS Phú Yên (Phase 1 mining) | [doof-ferb/LSVSC](https://huggingface.co/datasets/doof-ferb/LSVSC) (600 clip Xứ Nẫu) | **CC BY 4.0** | Được dùng thương mại và tạo bản phái sinh, chỉ cần ghi nguồn |
 | Model STT kiểm thử | [vinai/PhoWhisper-small](https://huggingface.co/vinai/PhoWhisper-small) (+ LoRA Phú Yên) | **BSD-3-Clause** (base) / **CC BY-NC-ND 4.0** (nếu tính dữ liệu ViMD train LoRA) | Base model dùng tự do theo BSD-3-Clause; adapter LoRA chỉ dùng kiểm thử nội bộ do ràng buộc ND của ViMD |
 | Đặc trưng ngữ âm & từ vựng Phú Yên | Lê Xuân Hoàng (2016), [Sự chuyển đổi một số nguyên âm trong phương ngữ Nam Trung Bộ và hệ quả của nó](https://vjol.info.vn/index.php/pyu/article/download/52871/43585/), Tạp chí KH Trường ĐH Phú Yên số 13; [Tạp chí Công Thương](https://tapchicongthuong.vn/chuyen-chieu-thu-6--la-lung--chat--phu-yen-64928.htm) (2019); 290 câu "xứ Nẫu" trong ViDia2Std | Học thuật / tham khảo | Chi tiết từng quy tắc ghi ở đầu `phuyen.js` |
