@@ -465,7 +465,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
               <div class="stat"><b id="sEmp">–</b><span>mức thông cảm dự kiến</span></div>
               <div class="stat"><b id="sSue">–</b><span>khả năng nhân viên khiếu nại</span></div>
             </div>
-            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Voice note chỉ có ở email mẫu: máy đọc chạy bằng Python, chưa nhét vừa trình duyệt.</p>
+            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Giọng miền Trung chỉ có voice note ở email mẫu. Giọng Phú Yên đọc được cả email tự soạn: máy đọc chạy ngay trong trình duyệt (lần đầu tải ~184 MB).</p>
           </div>
         </div>
       </div>
@@ -717,7 +717,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     </div>
     <div class="fine">
       <p><sup>*</sup> Chưa có nghiên cứu nào chứng minh. Cũng chưa có nghiên cứu nào bác bỏ.</p>
-      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu chuyển chữ: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model chữ: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a> (MIT); chữ bạn gõ không gửi đi đâu. Giọng đọc miền Trung: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Giọng đọc Phú Yên: fine-tune LoRA trên <a href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo" rel="noopener">VieNeu-TTS-v3-Turbo</a> (Apache 2.0) và <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano" rel="noopener">MOSS-Audio-Tokenizer-Nano</a> (Apache 2.0) từ <a href="https://huggingface.co/datasets/nguyendv02/ViMD_Dataset" rel="noopener">ViMD</a> (CC BY-NC-ND 4.0) và <a href="https://huggingface.co/datasets/doof-ferb/LSVSC" rel="noopener">LSVSC</a> (CC BY 4.0). Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
+      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu chuyển chữ: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model chữ: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a> (MIT); chữ bạn gõ không gửi đi đâu. Giọng đọc miền Trung: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Giọng đọc Phú Yên: fine-tune LoRA trên <a href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo" rel="noopener">VieNeu-TTS-v3-Turbo</a> (Apache 2.0) và <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano" rel="noopener">MOSS-Audio-Tokenizer-Nano</a> (Apache 2.0) từ <a href="https://huggingface.co/datasets/nguyendv02/ViMD_Dataset" rel="noopener">ViMD</a> (CC BY-NC-ND 4.0) và <a href="https://huggingface.co/datasets/doof-ferb/LSVSC" rel="noopener">LSVSC</a> (CC BY 4.0). Máy đọc Phú Yên cho email tự soạn là bản học chỉ từ dữ liệu mở: LSVSC và <a href="https://huggingface.co/datasets/DongLao/DongLaoAudio-Vi-5000h" rel="noopener">DongLao</a> (Apache 2.0), giọng của một người Phú Yên đã đồng ý cho dùng. Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Giọng Quê HR. Không phải công ty thật.</span>
@@ -938,8 +938,9 @@ function playNext() {
   player.src = f; player.play().catch(() => { playing = false; refreshPlay(); });
 }
 function playLines(ls) {
-  if (playing) { player.pause(); queue = []; playing = false; refreshPlay(); return; }
+  if (playing) { player.pause(); queue = []; ttsStop(); playing = false; refreshPlay(); return; }
   const A = VOICE[region.id]();
+  if (region.id === "phuyen" && !ls.every((l) => A[l])) { ttsSpeak(ls); return; }
   queue = ls.map((l) => A[l]).filter(Boolean);
   if (!queue.length) return;
   playing = true; refreshPlay(); playNext();
@@ -947,9 +948,62 @@ function playLines(ls) {
 function refreshPlay() {
   const A = VOICE[region.id]();
   const ok = lines.length > 0 && lines.every((l) => A[l]);
-  $("play").disabled = !ok;
+  const live = !ok && region.id === "phuyen" && lines.length > 0;
+  $("play").disabled = !(ok || live);
   $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? `${region.voice} đọc · bấm để nghe` : "Chỉ có ở email mẫu";
+  $("playSub").textContent = ok ? `${region.voice} đọc · bấm để nghe`
+    : !live ? "Chỉ có ở email mẫu"
+    : ttsState === "loading" ? `Đang tải máy đọc… ${ttsLoad}`
+    : ttsState === "speaking" ? `Máy đang đọc… ${ttsLoad}`
+    : "Máy đọc ngay trên trình duyệt · lần đầu tải ~184 MB";
+}
+
+// Email tự soạn, giọng Phú Yên: máy đọc VieNeu-TTS Phú Yên chạy ngay trong trình duyệt (tts/, Web Worker +
+// ONNX Runtime Web). Đọc từng câu, câu nào xong phát câu đó. Chữ không gửi đi đâu.
+const TTS_MODELS = new URLSearchParams(location.search).get("tts") || "tts/models/";
+let ttsWorker = null, ttsState = "idle", ttsLoad = "", ttsCtx = null, ttsSources = [], ttsReq = 0, ttsAt = 0, ttsPending = null;
+function ttsInit() {
+  if (ttsWorker) return;
+  ttsWorker = new Worker("tts/tts-worker.js", { type: "module" });
+  ttsState = "loading"; refreshPlay();
+  ttsWorker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "progress") { ttsLoad = m.total ? `${Math.round(100 * m.loaded / m.total)}%` : ""; refreshPlay(); }
+    else if (m.type === "ready") {
+      ttsState = "ready"; ttsLoad = "";
+      if (ttsPending) { const ls = ttsPending; ttsPending = null; ttsSpeak(ls); } else refreshPlay();
+    } else if (m.type === "chunk" && m.id === ttsReq) {
+      const buf = ttsCtx.createBuffer(1, m.samples.length, m.sampleRate);
+      buf.copyToChannel(m.samples, 0);
+      const src = ttsCtx.createBufferSource();
+      src.buffer = buf; src.connect(ttsCtx.destination);
+      ttsAt = Math.max(ttsAt, ttsCtx.currentTime + 0.05);
+      src.start(ttsAt); ttsAt += buf.duration;
+      ttsSources.push(src);
+      ttsLoad = `câu ${m.index + 1}/${m.count}`; refreshPlay();
+      if (m.index === m.count - 1) src.onended = () => { if (m.id === ttsReq) { playing = false; ttsState = "ready"; ttsLoad = ""; refreshPlay(); } };
+    } else if (m.type === "error") {
+      playing = false; ttsState = ttsState === "loading" ? "idle" : "ready"; ttsWorker = ttsState === "idle" ? null : ttsWorker;
+      $("playSub").textContent = "Máy đọc lỗi: " + m.message;
+    }
+  };
+  ttsWorker.postMessage({ type: "load", base: new URL(TTS_MODELS, location.href).href });
+}
+function ttsSpeak(ls) {
+  ttsCtx ||= new AudioContext();
+  ttsCtx.resume();
+  playing = true;
+  if (ttsState !== "ready") { ttsPending = ls; ttsInit(); refreshPlay(); return; }
+  ttsState = "speaking"; ttsLoad = ""; ttsAt = 0;
+  ttsWorker.postMessage({ type: "speak", id: ++ttsReq, text: ls.join("\n") });
+  refreshPlay();
+}
+function ttsStop() {
+  ttsWorker?.postMessage({ type: "cancel", id: ttsReq });
+  ttsReq++; ttsPending = null;
+  for (const s of ttsSources) { try { s.stop(); } catch {} }
+  ttsSources = [];
+  if (ttsState === "speaking") ttsState = "ready";
 }
 $("pyBadge").addEventListener("click", () => {
   const sel = $("to");
