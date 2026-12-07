@@ -960,7 +960,7 @@ function refreshPlay() {
 
 // Email tự soạn, giọng Phú Yên: máy đọc VieNeu-TTS Phú Yên chạy ngay trong trình duyệt (tts/, Web Worker +
 // ONNX Runtime Web). Đọc từng câu, câu nào xong phát câu đó. Chữ không gửi đi đâu.
-const TTS_MODELS = new URLSearchParams(location.search).get("tts") || "tts/models/";
+const TTS_MODELS = new URLSearchParams(location.search).get("tts") || "https://huggingface.co/Dino798/vieneu-tts-phuyen/resolve/main/web/";
 let ttsWorker = null, ttsState = "idle", ttsLoad = "", ttsCtx = null, ttsSources = [], ttsReq = 0, ttsAt = 0, ttsPending = null;
 function ttsInit() {
   if (ttsWorker) return;
